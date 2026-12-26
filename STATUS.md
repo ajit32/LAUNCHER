@@ -1,7 +1,7 @@
 # Creator Launcher — Working Status & Voice Cloning Notes
 
 Last updated: **2026-12-27**  
-Owner: **Ajit Singh — Banking & SSC Institute**  
+Owner: **Ajit Singh — English for Banking & SSC**  
 Local Launcher Folder: `C:\CreatorLauncher`  
 Desktop Shortcut: `C:\Users\Hp\OneDrive\Desktop\Creator Launcher.lnk`  
 GitHub Repository (Public): https://github.com/ajit32/LAUNCHER  
