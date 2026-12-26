@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ajit Singh — Creator Launcher &amp; Exam Reels Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">AS</div>
+      <div>
+        <h1>Creator Launcher</h1>
+        <p class="subtitle">Ajit Singh • Banking &amp; SSC Institute</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <label for="globalSearch" class="sr-only">Search apps, tools, and shortcuts</label>
+      <input id="globalSearch" type="search" placeholder="Search apps, PDFs, tools… (Ctrl+K)" autocomplete="off" />
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" id="btnScanApps" class="btn btn-secondary">Scan Laptop Apps</button>
+      <button type="button" id="btnAddItem" class="btn btn-primary">+ Add Item</button>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Workspace views">
+    <button type="button" class="tab is-active" data-tab="hub" aria-selected="true">Launcher Hub</button>
+    <button type="button" class="tab" data-tab="reels" aria-selected="false">Exam Reels Studio</button>
+    <button type="button" class="tab" data-tab="media" aria-selected="false">Media &amp; PDF Library</button>
+    <button type="button" class="tab" data-tab="accounts" aria-selected="false">Accounts, Voice &amp; Specs</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LAUNCHER HUB -->
+    <section id="panel-hub" class="panel is-active" aria-label="Launcher Hub">
+      <section class="section-block" aria-labelledby="wfHeading">
+        <div class="section-head">
+          <h2 id="wfHeading">One-Click Workflow Combos</h2>
+          <span class="hint">Open your whole setup in a single click</span>
+        </div>
+        <div id="workflowGrid" class="workflow-grid"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="pinnedHeading">
+        <div class="section-head">
+          <h2 id="pinnedHeading">Pinned Essentials</h2>
+        </div>
+        <div id="pinnedGrid" class="card-grid card-grid-compact"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="allAppsHeading">
+        <div class="section-head">
+          <h2 id="allAppsHeading">All Apps, Tools &amp; Subscriptions</h2>
+          <div id="itemCount" class="hint"></div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="categoryChips" class="chip-row" aria-label="Filter by category"></div>
+          <div class="chip-row" aria-label="Filter by status">
+            <button type="button" class="chip is-active" data-tier="all">All</button>
+            <button type="button" class="chip" data-tier="connected">Connected</button>
+            <button type="button" class="chip" data-tier="free">Free</button>
+            <button type="button" class="chip" data-tier="subscribed">Subscribed</button>
+            <button type="button" class="chip" data-tier="local">Local</button>
+            <button type="button" class="chip" data-tier="needs-signin">Needs Sign-In</button>
+          </div>
+        </div>
+
+        <div id="appsGrid" class="card-grid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: EXAM REELS STUDIO -->
+    <section id="panel-reels" class="panel" aria-label="Exam Reels Studio" hidden>
+      <div class="two-col">
+        <div class="glass-card">
+          <h2>90% Auto Banking &amp; SSC Reel Generator</h2>
+          <p class="hint">Generates script, slide outline, timed SRT subtitles, voice text, and a ready Antigravity prompt in <code>Reels_Output/</code>.</p>
+
+          <form id="reelForm" class="stack-form">
+            <div class="form-row">
+              <label>
+                Target Exam
+                <select id="reelExam">
+                  <option value="Both">Both (Banking &amp; SSC)</option>
+                  <option value="Banking">Banking (IBPS / SBI / RBI)</option>
+                  <option value="SSC">SSC (CGL / CHSL / MTS)</option>
+                </select>
+              </label>
+              <label>
+                Duration
+                <select id="reelDuration">
+                  <option value="30">30 seconds</option>
+                  <option value="45" selected>45 seconds</option>
+                  <option value="60">60 seconds</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label>
+                Language Style
+                <select id="reelLanguage">
+                  <option value="hi" selected>Hinglish (Engaging)</option>
+                  <option value="en">English (Formal/Clear)</option>
+                </select>
+              </label>
+              <label>
+                Voiceover Engine
+                <select id="reelVoiceEngine">
+                  <option value="none">Script Only (No Audio)</option>
+                  <option value="windows-tts">Free Offline Windows TTS (.wav)</option>
+                  <option value="elevenlabs">ElevenLabs Voice API (.mp3)</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Exam Topic Template
+              <select id="reelTemplate"></select>
+            </label>
+
+            <label>
+              Custom Topic Title (optional override)
+              <input id="reelCustomTopic" type="text" placeholder="e.g. 5 Rules of Subject-Verb Agreement for SSC CGL" />
+            </label>
+
+            <div class="checkbox-row">
+              <label class="inline-check">
+                <input id="reelRealistic" type="checkbox" checked />
+                Realistic educator style (teacher photo/clips, clean text, not overly animated)
+              </label>
+              <label class="inline-check">
+                <input id="reelOpenFolder" type="checkbox" checked />
+                Open output folder automatically after generating
+              </label>
+            </div>
+
+            <div class="attach-box">
+              <div class="section-head">
+                <strong>Attach Media / English PDFs from Library</strong>
+                <span class="hint">Included in manifest &amp; prompt</span>
+              </div>
+              <div id="reelMediaChecklist" class="media-checklist"></div>
+            </div>
+
+            <div class="button-row">
+              <button type="submit" class="btn btn-primary">Generate Reel Pack</button>
+              <button type="button" id="btnGenerateBatch" class="btn btn-secondary">Auto-Generate 7-Day Batch</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <div class="section-head">
+            <h2>Output Preview</h2>
+            <div class="button-row">
+              <button type="button" id="btnCopyPrompt" class="btn btn-secondary btn-sm">Copy Antigravity Prompt</button>
+              <button type="button" id="btnOpenReelsRoot" class="btn btn-secondary btn-sm">Open Folder</button>
+            </div>
+          </div>
+
+          <div class="preview-tabs">
+            <button type="button" class="chip is-active" data-preview="script">Script</button>
+            <button type="button" class="chip" data-preview="srt">SRT Captions</button>
+            <button type="button" class="chip" data-preview="prompt">Antigravity Prompt</button>
+          </div>
+          <pre id="reelPreview" class="code-box">Click "Generate Reel Pack" or select a saved reel below to preview its script, SRT captions, and Antigravity prompt.</pre>
+
+          <div class="section-head" style="margin-top: 1.25rem;">
+            <h3>Recent Generated Reels</h3>
+            <button type="button" id="btnRefreshReels" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div id="reelsHistory" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MEDIA & PDF LIBRARY -->
+    <section id="panel-media" class="panel" aria-label="Media and PDF Library" hidden>
+      <div class="glass-card">
+        <div class="section-head">
+          <div>
+            <h2>Upload Videos, Reference Reels, Photos, Voice Samples &amp; Exam PDFs</h2>
+            <p class="hint">Files stay strictly on your laptop inside <code>Media_Inbox/</code> and can be attached to any Reel Pack.</p>
+          </div>
+          <button type="button" id="btnOpenMediaRoot" class="btn btn-secondary">Open Media_Inbox Folder</button>
+        </div>
+
+        <form id="mediaUploadForm" class="upload-bar">
+          <select id="uploadBucket" aria-label="Destination folder">
+            <option value="videos">My Videos</option>
+            <option value="reference_reels">Reference Reels</option>
+            <option value="photos">My Photos (Thumbnails/Reels)</option>
+            <option value="voice_samples">My Voice Samples</option>
+            <option value="pdfs">Study PDFs (English / Banking / SSC)</option>
+          </select>
+          <input id="uploadFileInput" type="file" multiple required />
+          <button type="submit" class="btn btn-primary">Upload to Library</button>
+        </form>
+      </div>
+
+      <div id="mediaBucketsGrid" class="media-grid"></div>
+    </section>
+
+    <!-- TAB 4: ACCOUNTS, VOICE & SPECS -->
+    <section id="panel-accounts" class="panel" aria-label="Accounts, Voice and Antigravity Specs" hidden>
+      <div class="two-col">
+        <div class="glass-card">
+          <h2>Antigravity Model &amp; Token Specs</h2>
+          <dl class="spec-list">
+            <div><dt>Active Model</dt><dd id="specModel">Gemini Helium (High)</dd></div>
+            <div><dt>Unified Context Window</dt><dd id="specContext">1,048,576 tokens (1M pool)</dd></div>
+            <div><dt>Standard Sync Output</dt><dd id="specOutput">65,536 tokens (64K)</dd></div>
+            <div><dt>Institute / Creator</dt><dd>Ajit Singh — Banking &amp; SSC</dd></div>
+            <div><dt>Timezone</dt><dd>Asia/Kolkata</dd></div>
+          </dl>
+
+          <h3 style="margin-top: 1.5rem;">Connected Accounts &amp; Subscription Summary</h3>
+          <div id="summaryStats" class="stats-row"></div>
+          <div id="accountsTable" class="accounts-list"></div>
+        </div>
+
+        <div class="glass-card">
+          <h2>Voice Studio (Free &amp; ElevenLabs)</h2>
+          <p class="hint">Preview narration right here with free browser speech, generate offline <code>.wav</code> files with Windows TTS, or add your ElevenLabs API key locally when ready.</p>
+
+          <label class="stack-label">
+            Test Narration Preview
+            <textarea id="voiceTestText" rows="3">Welcome to Ajit Singh's Banking and SSC Institute. Today let's learn one 5-second English Grammar shortcut!</textarea>
+          </label>
+          <div class="button-row" style="margin-top: 0.75rem;">
+            <button type="button" id="btnBrowserSpeak" class="btn btn-secondary">Play Free Browser Preview</button>
+            <button type="button" id="btnBrowserStop" class="btn btn-secondary">Stop</button>
+          </div>
+
+          <hr class="divider" />
+
+          <h3>ElevenLabs Optional API Setup</h3>
+          <p class="hint">Stored only locally in <code>.secrets/elevenlabs.json</code> (gitignored).</p>
+          <form id="elevenForm" class="stack-form">
+            <div id="elevenStatus" class="status-pill">Checking configuration…</div>
+            <label>
+              ElevenLabs Voice ID
+              <input id="elevenVoiceId" type="text" placeholder="e.g. your cloned voice ID" />
+            </label>
+            <label>
+              Model ID
+              <input id="elevenModelId" type="text" value="eleven_multilingual_v2" />
+            </label>
+            <label>
+              API Key (leave blank to keep existing key)
+              <input id="elevenApiKey" type="password" placeholder="sk_..." autocomplete="off" />
+            </label>
+            <button type="submit" class="btn btn-primary">Save Local Voice Config</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT ITEM DIALOG -->
+  <dialog id="itemDialog" class="modal">
+    <form id="itemForm" method="dialog" class="stack-form">
+      <div class="section-head">
+        <h2 id="itemDialogTitle">Add Launcher Item</h2>
+        <button type="button" id="btnCloseItemDialog" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <input id="itemId" type="hidden" />
+      <div class="form-row">
+        <label>
+          Name
+          <input id="itemName" type="text" required placeholder="e.g. CapCut" />
+        </label>
+        <label>
+          Icon (emoji)
+          <input id="itemIcon" type="text" maxlength="4" value="⚡" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Category
+          <input id="itemCategory" type="text" required value="Video Editing" />
+        </label>
+        <label>
+          Type
+          <select id="itemType">
+            <option value="web">Web App / URL</option>
+            <option value="local">Local App (.exe / .lnk)</option>
+            <option value="folder">Folder Path</option>
+            <option value="action">System Action</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Target (URL, full file path, or folder path)
+        <input id="itemTarget" type="text" required placeholder="https://... or C:\Path\To\App.exe" />
+      </label>
+      <div class="form-row">
+        <label>
+          Tier / Status
+          <select id="itemTier">
+            <option value="free">Free</option>
+            <option value="subscribed">Subscribed (Paid)</option>
+            <option value="connected">Connected (Antigravity)</option>
+            <option value="local">Local</option>
+            <option value="needs-signin">Needs Sign-In</option>
+          </select>
+        </label>
+        <label>
+          Billing / Plan Note
+          <input id="itemBilling" type="text" placeholder="e.g. $9.99/mo or Free" />
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          Account / Email
+          <input id="itemAccount" type="text" placeholder="e.g. ajitrai1993dec@gmail.com" />
+        </label>
+        <label>
+          Renewal Date (optional)
+          <input id="itemRenewal" type="date" />
+        </label>
+      </div>
+      <label>
+        Description
+        <textarea id="itemDescription" rows="2" placeholder="Short note about what this tool does"></textarea>
+      </label>
+      <div class="checkbox-row">
+        <label class="inline-check"><input id="itemAppMode" type="checkbox" /> Open Web App in standalone window</label>
+        <label class="inline-check"><input id="itemPinned" type="checkbox" /> Pin to Essentials</label>
+      </div>
+      <div class="button-row" style="justify-content: space-between;">
+        <button type="button" id="btnDeleteItem" class="btn btn-danger" hidden>Delete</button>
+        <div class="button-row">
+          <button type="submit" class="btn btn-primary">Save Item</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- START MENU SCANNER DIALOG -->
+  <dialog id="scanDialog" class="modal modal-wide">
+    <div class="section-head">
+      <h2>Installed Laptop Apps (Start Menu Scan)</h2>
+      <button type="button" id="btnCloseScanDialog" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <input id="scanFilter" type="search" placeholder="Filter discovered apps (e.g. CapCut, Premiere, Chrome, VLC)…" />
+    <div id="scanResults" class="scan-list"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
