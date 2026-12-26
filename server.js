@@ -197,8 +197,9 @@ function scanStartMenu() {
   });
 }
 
-function generateWindowsTts(text, outWavPath) {
+function generateWindowsTts(text, outWavPath, rate = 0) {
   return new Promise((resolve, reject) => {
+    const safeRate = Math.max(-6, Math.min(6, Math.round(Number(rate) || 0)));
     const txtPath = outWavPath + '.tmp.txt';
     fs.writeFileSync(txtPath, text, 'utf8');
     const safeTxt = txtPath.replace(/'/g, "''");
@@ -206,7 +207,7 @@ function generateWindowsTts(text, outWavPath) {
     const psScript = [
       'Add-Type -AssemblyName System.Speech;',
       '$synth = New-Object System.Speech.Synthesis.SpeechSynthesizer;',
-      '$synth.Rate = 0;',
+      `$synth.Rate = ${safeRate};`,
       `$text = [System.IO.File]::ReadAllText('${safeTxt}', [System.Text.Encoding]::UTF8);`,
       `$synth.SetOutputToWaveFile('${safeWav}');`,
       '$synth.Speak($text);',
@@ -544,7 +545,8 @@ async function handleApi(req, res, urlObj) {
       let voiceStatus = 'skipped';
       if (body.voiceEngine === 'windows-tts') {
         try {
-          await generateWindowsTts(pack.voiceText, path.join(folder, 'voiceover.wav'));
+          const ttsRate = Number(body.voiceRate) ? Math.round((Number(body.voiceRate) - 1) * 5) : 0;
+          await generateWindowsTts(pack.voiceText, path.join(folder, 'voiceover.wav'), ttsRate);
           voiceStatus = 'windows-wav-created';
         } catch (e) {
           voiceStatus = `windows-tts-error: ${e.message}`;
