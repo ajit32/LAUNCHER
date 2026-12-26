@@ -6,6 +6,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const TEMPLATES_PATH = path.join(ROOT, 'reel_templates.json');
 const OUTPUT_DIR = path.join(ROOT, 'Reels_Output');
+const DOCS_DATA_DIR = path.join(ROOT, 'docs', 'data');
+const FEED_PATH = path.join(DOCS_DATA_DIR, 'reels.json');
 
 function parseArgs(argv) {
   const args = {};
@@ -57,7 +59,6 @@ function main() {
     tpl = allTopics.find((t) => t.id === args.templateId);
   }
   if (!tpl) {
-    // Rotate deterministically by UTC day so every day produces a fresh Banking/SSC/English reel
     const dayIndex = Math.floor(Date.now() / (24 * 60 * 60 * 1000)) % pool.length;
     tpl = pool[dayIndex];
   }
@@ -69,11 +70,11 @@ function main() {
   const cta = language === 'en' ? tpl.cta_en : tpl.cta_hi;
 
   const beats = [
-    { label: 'HOOK', ratio: 0.14, text: hook, visual: 'Realistic educator photo/clip of Ajit Singh with clean bold headline.' },
-    { label: 'CONCEPT / RULE', ratio: 0.28, text: concept, visual: 'Minimal whiteboard/slide overlay (realistic classroom style).' },
-    { label: 'WORKED EXAMPLE', ratio: 0.30, text: example, visual: 'Step-by-step neat reveal over realistic clip/photo.' },
-    { label: 'EXAM TIP', ratio: 0.14, text: tip, visual: 'Subtle bottom-third badge: EXAM TIP.' },
-    { label: 'CALL TO ACTION', ratio: 0.14, text: cta, visual: 'Closing frame with Ajit Singh photo & Banking/SSC Institute branding.' }
+    { label: 'HOOK', ratio: 0.14, text: hook, visual: 'Ajit Singh photo/clip with clean bold headline.' },
+    { label: 'CONCEPT / RULE', ratio: 0.28, text: concept, visual: 'Clean classroom whiteboard/slide overlay.' },
+    { label: 'WORKED EXAMPLE', ratio: 0.30, text: example, visual: 'Step-by-step neat reveal over realistic background.' },
+    { label: 'EXAM TIP', ratio: 0.14, text: tip, visual: 'Subtle bottom highlight badge: EXAM TIP.' },
+    { label: 'CALL TO ACTION', ratio: 0.14, text: cta, visual: 'Closing frame with Ajit Singh photo & Institute name.' }
   ];
 
   let cursor = 0;
@@ -86,17 +87,18 @@ function main() {
     const end = idx === beats.length - 1 ? duration : Math.min(duration, Math.round(cursor + duration * b.ratio));
     cursor = end;
     srt.push(`${idx + 1}\n${formatSrtTime(start)} --> ${formatSrtTime(end)}\n${b.text}\n`);
-    slides.push(`Slide ${idx + 1} [${start}s-${end}s] — ${b.label}\nOn-Screen Text: ${b.text}\nVisual Style: ${b.visual}\n`);
-    scriptSections.push(`## ${idx + 1}. ${b.label} (${start}s – ${end}s)\n**Voiceover:** ${b.text}\n\n**Visual Direction:** ${b.visual}\n`);
+    slides.push(`Slide ${idx + 1} [${start}s-${end}s] — ${b.label}\nText: ${b.text}\nVisual: ${b.visual}\n`);
+    scriptSections.push(`## ${idx + 1}. ${b.label} (${start}s – ${end}s)\n**Voiceover:** ${b.text}\n\n**Visual:** ${b.visual}\n`);
   });
 
   const dateStamp = new Date().toISOString().slice(0, 10);
   const folderName = `${dateStamp}_daily_${slugify(tpl.topic)}`;
   const folder = path.join(OUTPUT_DIR, folderName);
   fs.mkdirSync(folder, { recursive: true });
+  fs.mkdirSync(DOCS_DATA_DIR, { recursive: true });
 
   const voiceText = beats.map((b) => b.text).join(' ');
-  const styleNote = 'REALISTIC, student-engaging educator style — authentic photos/videos of Ajit Singh, clean typography, minimal natural transitions (not overly animated).';
+  const styleNote = 'Realistic, student-engaging educator style — authentic photos/videos of Ajit Singh, clean typography, minimal natural motion.';
 
   const scriptMd = [
     `# ${tpl.topic}`,
@@ -114,7 +116,6 @@ function main() {
     `Exam: ${tpl.exam} | Subject: ${tpl.subject} | Language: ${language === 'en' ? 'English' : 'Hinglish'}`,
     `Topic: ${tpl.topic}`,
     `Style: ${styleNote}`,
-    `Brand Kit: Use Canva Brand Kit YOUR_CANVA_BRAND_KIT_ID.`,
     '',
     'Narration Script:',
     voiceText,
@@ -132,7 +133,7 @@ function main() {
     path.join(folder, 'media_manifest.json'),
     JSON.stringify({
       createdAt: new Date().toISOString(),
-      source: 'github-actions-or-cli',
+      source: 'github-actions-online',
       title: tpl.topic,
       exam: tpl.exam,
       subject: tpl.subject,
@@ -142,7 +143,43 @@ function main() {
     'utf8'
   );
 
+  // Update live online dashboard feed (docs/data/reels.json)
+  let feed = { updatedAt: '', reels: [] };
+  try {
+    if (fs.existsSync(FEED_PATH)) {
+      feed = JSON.parse(fs.readFileSync(FEED_PATH, 'utf8'));
+    }
+  } catch {
+    feed = { updatedAt: '', reels: [] };
+  }
+
+  const entry = {
+    id: `${dateStamp}-${tpl.id}-${language}-${duration}`,
+    date: dateStamp,
+    createdAt: new Date().toISOString(),
+    title: tpl.topic,
+    exam: tpl.exam,
+    subject: tpl.subject,
+    language: language === 'en' ? 'English' : 'Hinglish',
+    duration,
+    voiceText,
+    scriptMd,
+    slidesText: slides.join('\n'),
+    srtText: srt.join('\n'),
+    promptTxt
+  };
+
+  const existingList = Array.isArray(feed.reels) ? feed.reels : [];
+  const nextList = [entry, ...existingList.filter((r) => r.id !== entry.id)].slice(0, 14);
+  fs.writeFileSync(FEED_PATH, JSON.stringify({
+    updatedAt: new Date().toISOString(),
+    institute: 'Ajit Singh — Banking & SSC Institute',
+    schedule: 'Every day at 07:00 AM IST (Automatic)',
+    reels: nextList
+  }, null, 2), 'utf8');
+
   console.log(`Generated daily reel pack: ${folder}`);
+  console.log(`Updated online feed: ${FEED_PATH} (${nextList.length} reels)`);
   console.log(`Topic: [${tpl.exam} | ${tpl.subject}] ${tpl.topic}`);
 }
 
