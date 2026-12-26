@@ -467,7 +467,9 @@ async function generateReels(batch) {
     customTopic: $('#reelCustomTopic').value,
     realisticStyle: $('#reelRealistic').checked,
     openFolder: $('#reelOpenFolder').checked,
-    selectedMedia: getSelectedMedia()
+    selectedMedia: getSelectedMedia(),
+    voiceRate: Number($('#voiceRate')?.value || 1),
+    voicePitch: Number($('#voicePitch')?.value || 1)
   };
   showToast(batch ? 'Generating 7-day Banking & SSC batch…' : 'Generating Reel Pack…');
   try {
@@ -675,11 +677,19 @@ async function init() {
   $('#btnCloseScanDialog').addEventListener('click', () => $('#scanDialog').close());
   $('#scanFilter').addEventListener('input', renderScanResults);
 
+  $('#voicePitch').addEventListener('input', (e) => {
+    $('#voicePitchVal').textContent = Number(e.target.value).toFixed(2);
+  });
+  $('#voiceRate').addEventListener('input', (e) => {
+    $('#voiceRateVal').textContent = Number(e.target.value).toFixed(2);
+  });
+
   $('#btnBrowserSpeak').addEventListener('click', () => {
     if (!('speechSynthesis' in window)) return showToast('Speech preview not supported in this browser.');
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance($('#voiceTestText').value);
-    utter.rate = 1;
+    utter.pitch = Number($('#voicePitch').value) || 1;
+    utter.rate = Number($('#voiceRate').value) || 1;
     window.speechSynthesis.speak(utter);
   });
   $('#btnBrowserStop').addEventListener('click', () => window.speechSynthesis && window.speechSynthesis.cancel());
