@@ -103,7 +103,7 @@ function main() {
   const scriptMd = [
     `# ${tpl.topic}`,
     `- **Date:** ${dateStamp}`,
-    `- **Educator:** Ajit Singh (Banking & SSC Institute)`,
+    `- **Educator:** Ajit Singh — English for Banking & SSC`,
     `- **Exam:** ${tpl.exam} | **Subject:** ${tpl.subject}`,
     `- **Language:** ${language === 'en' ? 'English' : 'Hinglish'} | **Duration:** ${duration}s`,
     `- **Style:** ${styleNote}`,
@@ -112,7 +112,7 @@ function main() {
   ].join('\n');
 
   const promptTxt = [
-    `Create a realistic ${duration}-second vertical (9:16) educational Reel for Ajit Singh's Banking & SSC Institute.`,
+    `Create a realistic ${duration}-second vertical (9:16) educational Reel for Ajit Singh — English for Banking & SSC.`,
     `Exam: ${tpl.exam} | Subject: ${tpl.subject} | Language: ${language === 'en' ? 'English' : 'Hinglish'}`,
     `Topic: ${tpl.topic}`,
     `Style: ${styleNote}`,
@@ -173,7 +173,7 @@ function main() {
   const nextList = [entry, ...existingList.filter((r) => r.id !== entry.id)].slice(0, 14);
   fs.writeFileSync(FEED_PATH, JSON.stringify({
     updatedAt: new Date().toISOString(),
-    institute: 'Ajit Singh — Banking & SSC Institute',
+    institute: 'Ajit Singh — English for Banking & SSC',
     schedule: 'Every day at 07:00 AM IST (Automatic)',
     reels: nextList
   }, null, 2), 'utf8');
