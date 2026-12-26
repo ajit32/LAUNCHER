@@ -1,4 +1,4 @@
-name: Daily Exam Reels & Launcher CI
+name: Daily Exam Reels & Live Online Studio
 
 on:
   schedule:
@@ -36,7 +36,18 @@ on:
     branches:
       - main
       - master
+    paths-ignore:
+      - "docs/data/reels.json"
   pull_request:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 
 jobs:
   validate-launcher:
@@ -61,8 +72,8 @@ jobs:
         run: |
           node -e "const fs=require('fs'); const c=JSON.parse(fs.readFileSync('catalog.json','utf8')); const t=JSON.parse(fs.readFileSync('reel_templates.json','utf8')); console.log('catalog items:', c.items.length, '| templates:', t.topics.length);"
 
-  generate-daily-reel:
-    name: Generate Daily Banking & SSC Reel Pack
+  generate-and-publish:
+    name: Auto-Generate Daily Reel & Update Online Dashboard
     runs-on: ubuntu-latest
     needs: validate-launcher
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -75,7 +86,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate Reel Pack
+      - name: Generate Today's Reel Pack & Online Feed
         env:
           INPUT_EXAM: ${{ inputs.exam || 'Both' }}
           INPUT_LANG: ${{ inputs.language || 'hi' }}
@@ -83,9 +94,42 @@ jobs:
         run: |
           node scripts/generate_daily_reel.js --exam "$INPUT_EXAM" --language "$INPUT_LANG" --duration "$INPUT_DURATION"
 
+      - name: Commit updated docs/data/reels.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/reels.json
+          if git diff --cached --quiet; then
+            echo "No feed changes to commit."
+          else
+            git commit -m "chore: auto-publish daily exam reel"
+            git push
+          fi
+
       - name: Upload Reel Pack Artifact
         uses: actions/upload-artifact@v4
         with:
           name: daily-exam-reel-pack
           path: Reels_Output/
           retention-days: 30
+
+  deploy-online-studio:
+    name: Publish Live Online Studio (GitHub Pages)
+    runs-on: ubuntu-latest
+    needs: [validate-launcher]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+
+      - name: Upload docs folder to Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
