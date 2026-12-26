@@ -233,6 +233,16 @@
             Test Narration Preview
             <textarea id="voiceTestText" rows="3">Welcome to Ajit Singh's Banking and SSC Institute. Today let's learn one 5-second English Grammar shortcut!</textarea>
           </label>
+          <div class="form-row" style="margin-top: 0.65rem;">
+            <label>
+              Voice Pitch (<span id="voicePitchVal">1.0</span>)
+              <input id="voicePitch" type="range" min="0.5" max="1.6" step="0.05" value="1" />
+            </label>
+            <label>
+              Speaking Speed (<span id="voiceRateVal">1.0</span>x)
+              <input id="voiceRate" type="range" min="0.7" max="1.4" step="0.05" value="1" />
+            </label>
+          </div>
           <div class="button-row" style="margin-top: 0.75rem;">
             <button type="button" id="btnBrowserSpeak" class="btn btn-secondary">Play Free Browser Preview</button>
             <button type="button" id="btnBrowserStop" class="btn btn-secondary">Stop</button>
@@ -240,17 +250,23 @@
 
           <hr class="divider" />
 
-          <h3>ElevenLabs Optional API Setup</h3>
+          <h3>ElevenLabs API Setup</h3>
+          <p class="hint"><strong>Your ElevenAPI Plan:</strong> Free (<strong>0 / 10,000 credits</strong> used) — great for stock voices (<code>v4</code>, <code>v4 Turbo</code>, <code>v3</code>, <code>eleven_multilingual_v2</code>). <strong>Custom Voice Cloning</strong> requires Starter ($1 first-month promo shown in ElevenLabs Billing).</p>
           <p class="hint">Stored only locally in <code>.secrets/elevenlabs.json</code> (gitignored).</p>
           <form id="elevenForm" class="stack-form">
             <div id="elevenStatus" class="status-pill">Checking configuration…</div>
             <label>
               ElevenLabs Voice ID
-              <input id="elevenVoiceId" type="text" placeholder="e.g. your cloned voice ID" />
+              <input id="elevenVoiceId" type="text" placeholder="e.g. your cloned or stock voice ID" />
             </label>
             <label>
-              Model ID
-              <input id="elevenModelId" type="text" value="eleven_multilingual_v2" />
+              Model ID (preset or custom)
+              <input id="elevenModelId" type="text" list="elevenModelPresets" value="eleven_multilingual_v2" />
+              <datalist id="elevenModelPresets">
+                <option value="eleven_multilingual_v2">Multilingual v2 (Great for Hinglish/Hindi)</option>
+                <option value="eleven_v3">v3 (Expressive)</option>
+                <option value="eleven_flash_v2_5">Flash v2.5 (Fast / low credit)</option>
+              </datalist>
             </label>
             <label>
               API Key (leave blank to keep existing key)
