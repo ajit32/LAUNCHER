@@ -1,0 +1,91 @@
+name: Daily Exam Reels & Launcher CI
+
+on:
+  schedule:
+    # Runs every day at 07:00 AM IST (01:30 UTC)
+    - cron: "30 1 * * *"
+  workflow_dispatch:
+    inputs:
+      exam:
+        description: "Target Exam"
+        required: true
+        type: choice
+        default: Both
+        options:
+          - Both
+          - Banking
+          - SSC
+      language:
+        description: "Script Language"
+        required: true
+        type: choice
+        default: hi
+        options:
+          - hi
+          - en
+      duration:
+        description: "Reel Duration (seconds)"
+        required: true
+        type: choice
+        default: "45"
+        options:
+          - "30"
+          - "45"
+          - "60"
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  validate-launcher:
+    name: Validate Scripts & Configs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax-check JavaScript files
+        run: |
+          node --check server.js
+          node --check app.js
+          node --check scripts/generate_daily_reel.js
+
+      - name: Validate JSON catalogs
+        run: |
+          node -e "const fs=require('fs'); const c=JSON.parse(fs.readFileSync('catalog.json','utf8')); const t=JSON.parse(fs.readFileSync('reel_templates.json','utf8')); console.log('catalog items:', c.items.length, '| templates:', t.topics.length);"
+
+  generate-daily-reel:
+    name: Generate Daily Banking & SSC Reel Pack
+    runs-on: ubuntu-latest
+    needs: validate-launcher
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate Reel Pack
+        env:
+          INPUT_EXAM: ${{ inputs.exam || 'Both' }}
+          INPUT_LANG: ${{ inputs.language || 'hi' }}
+          INPUT_DURATION: ${{ inputs.duration || '45' }}
+        run: |
+          node scripts/generate_daily_reel.js --exam "$INPUT_EXAM" --language "$INPUT_LANG" --duration "$INPUT_DURATION"
+
+      - name: Upload Reel Pack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-exam-reel-pack
+          path: Reels_Output/
+          retention-days: 30
