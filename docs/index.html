@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ajit Singh — Daily Reel Studio (Online)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --card: #131a28;
+      --card-2: #1b2436;
+      --border: #2a3650;
+      --text: #f3f6ff;
+      --muted: #9aa7c2;
+      --accent: #4f8cff;
+      --green: #30d195;
+      --amber: #f5b942;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #182747 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f8cff, #8c5cff);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { margin: 0; color: var(--muted); font-size: 0.85rem; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(48, 209, 149, 0.14);
+      border: 1px solid rgba(48, 209, 149, 0.4);
+      color: var(--green);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #d6e2ff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+    .hero h2 { margin: 0 0 0.4rem; font-size: 1.35rem; }
+    .meta { color: var(--muted); font-size: 0.84rem; margin: 0 0 1rem; }
+
+    /* 3 Clear Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .step-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .step-num {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .step-card h3 { margin: 0.15rem 0 0.25rem; font-size: 1rem; }
+    .step-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+
+    .btn {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 0.72rem 0.9rem;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-green { background: #1e9e6e; color: #fff; }
+    .btn-soft { background: #22304a; color: #edf3ff; border-color: #324569; }
+    .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-row .btn { width: auto; flex: 1 1 140px; }
+
+    .script-box {
+      background: #090d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #e6eeff;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 0.6rem;
+    }
+    .tab-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: rgba(79, 140, 255, 0.2);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      margin-top: 1rem;
+    }
+    .section h3 { margin: 0 0 0.75rem; font-size: 1rem; }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 0.65rem;
+    }
+    .tool-link {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .tool-link:hover { border-color: var(--accent); }
+    .tool-icon { font-size: 1.35rem; }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .history-item {
+      width: 100%;
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font: inherit;
+    }
+    .history-item:hover, .history-item.is-selected {
+      border-color: var(--accent);
+    }
+    .history-item small { color: var(--muted); display: block; font-size: 0.78rem; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%);
+      background: #1b2a47;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 99;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">AS</div>
+        <div>
+          <h1>Daily Reel Studio</h1>
+          <p class="sub">Ajit Singh • Banking &amp; SSC Institute</p>
+        </div>
+      </div>
+      <span class="live-pill"><span class="dot"></span> Auto-updates 7:00 AM IST</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badges" id="reelBadges">
+          <span class="badge">Loading today’s reel…</span>
+        </div>
+        <h2 id="reelTitle">Loading latest Banking &amp; SSC Reel…</h2>
+        <p class="meta" id="reelMeta">Har roz subah 7 baje naya reel script apne aap yahan aa jayega.</p>
+
+        <div class="steps">
+          <div class="step-card">
+            <div>
+              <div class="step-num">Step 1 • Voiceover</div>
+              <h3>Sunen ya Copy Karein</h3>
+              <p>Free voice mein sunen, ya text copy karke ElevenLabs / mic mein bolen.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btnCopyVoice">Copy Voice Script</button>
+              <button type="button" class="btn btn-soft" id="btnSpeak">🔊 Sunen</button>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <div class="step-num">Step 2 • Video Banayein</div>
+              <h3>Canva / invideo Kholein</h3>
+              <p>Apna realistic photo ya video lagayein aur copy kiya prompt use karein.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-green" id="btnCopyPrompt">Copy AI Prompt</button>
+              <a class="btn btn-soft" href="https://www.canva.com/" target="_blank" rel="noopener">Open Canva</a>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <div>
+              <div class="step-num">Step 3 • Captions &amp; Post</div>
+              <h3>Subtitles Copy Karein</h3>
+              <p>Timed SRT captions seedhe CapCut, Premiere ya invideo mein paste karein.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-soft" id="btnCopySrt">Copy SRT Captions</button>
+              <button type="button" class="btn btn-soft" id="btnCopySlides">Copy Slides</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Reel content view">
+          <button type="button" class="tab-btn is-active" data-view="voice">Voice Script</button>
+          <button type="button" class="tab-btn" data-view="slides">Slide Text</button>
+          <button type="button" class="tab-btn" data-view="srt">SRT Captions</button>
+          <button type="button" class="tab-btn" data-view="prompt">Antigravity Prompt</button>
+        </div>
+        <div class="script-box" id="previewBox">Loading…</div>
+      </section>
+
+      <section class="section">
+        <h3>Sirf 6 Zaroori Apps (1-Click Open)</h3>
+        <div class="tools-grid">
+          <a class="tool-link" href="https://www.canva.com/" target="_blank" rel="noopener"><span class="tool-icon">🎨</span>Canva</a>
+          <a class="tool-link" href="https://ai.invideo.io/" target="_blank" rel="noopener"><span class="tool-icon">🎬</span>invideo AI</a>
+          <a class="tool-link" href="https://elevenlabs.io/app/subscription" target="_blank" rel="noopener"><span class="tool-icon">🎙️</span>ElevenLabs</a>
+          <a class="tool-link" href="https://drive.google.com/" target="_blank" rel="noopener"><span class="tool-icon">☁️</span>Google Drive</a>
+          <a class="tool-link" href="https://www.notion.so/" target="_blank" rel="noopener"><span class="tool-icon">📓</span>Notion</a>
+          <a class="tool-link" href="https://github.com/ajit32/LAUNCHER/actions" target="_blank" rel="noopener"><span class="tool-icon">⚡</span>Run Now (Cloud)</a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h3>Pichle Auto-Generated Reels (Click to Open)</h3>
+        <div class="history-list" id="historyList">
+          <div class="meta">Loading history…</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      100% Online • No CMD • No Local Setup Needed • Powered by GitHub Pages &amp; GitHub Actions
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const state = { reels: [], selected: null, view: 'voice' };
+    const $ = (s) => document.querySelector(s);
+
+    let toastTimer;
+    function toast(msg) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+    }
+
+    async function copyText(text, label) {
+      if (!text) return toast('Nothing to copy yet');
+      await navigator.clipboard.writeText(text);
+      toast(label + ' copied!');
+    }
+
+    function renderPreview() {
+      const r = state.selected;
+      if (!r) return;
+      const map = {
+        voice: r.voiceText,
+        slides: r.slidesText,
+        srt: r.srtText,
+        prompt: r.promptTxt
+      };
+      $('#previewBox').textContent = map[state.view] || '';
+    }
+
+    function selectReel(reel) {
+      state.selected = reel;
+      $('#reelTitle').textContent = reel.title;
+      $('#reelMeta').textContent = `${reel.date} • ${reel.duration} sec • Realistic Educator Style (Ajit Singh)`;
+      const badges = $('#reelBadges');
+      badges.replaceChildren();
+      [reel.exam, reel.subject, reel.language, `${reel.duration}s`].forEach((txt) => {
+        const span = document.createElement('span');
+        span.className = 'badge';
+        span.textContent = txt;
+        badges.appendChild(span);
+      });
+      renderPreview();
+      document.querySelectorAll('.history-item').forEach((btn) => {
+        btn.classList.toggle('is-selected', btn.dataset.id === reel.id);
+      });
+    }
+
+    function renderHistory() {
+      const box = $('#historyList');
+      box.replaceChildren();
+      state.reels.forEach((r) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'history-item';
+        btn.dataset.id = r.id;
+
+        const left = document.createElement('div');
+        const strong = document.createElement('strong');
+        strong.textContent = r.title;
+        const small = document.createElement('small');
+        small.textContent = `${r.date} • ${r.exam} • ${r.subject}`;
+        left.appendChild(strong);
+        left.appendChild(small);
+
+        const right = document.createElement('span');
+        right.className = 'badge';
+        right.textContent = `${r.duration}s`;
+
+        btn.appendChild(left);
+        btn.appendChild(right);
+        btn.addEventListener('click', () => {
+          selectReel(r);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    async function loadFeed() {
+      try {
+        const res = await fetch('./data/reels.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Feed not ready yet');
+        const data = await res.json();
+        state.reels = Array.isArray(data.reels) ? data.reels : [];
+        if (state.reels.length) {
+          renderHistory();
+          selectReel(state.reels[0]);
+        }
+      } catch (e) {
+        $('#reelTitle').textContent = 'Pehla Reel ban raha hai…';
+        $('#previewBox').textContent = 'GitHub Actions se pehla daily reel auto-generate hote hi yahan dikhai dega.';
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderPreview();
+      });
+    });
+
+    $('#btnCopyVoice').addEventListener('click', () => copyText(state.selected?.voiceText, 'Voice Script'));
+    $('#btnCopyPrompt').addEventListener('click', () => copyText(state.selected?.promptTxt, 'AI Prompt'));
+    $('#btnCopySrt').addEventListener('click', () => copyText(state.selected?.srtText, 'SRT Captions'));
+    $('#btnCopySlides').addEventListener('click', () => copyText(state.selected?.slidesText, 'Slide Text'));
+
+    let speaking = false;
+    $('#btnSpeak').addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !state.selected) return toast('Voice preview unavailable');
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        speaking = false;
+        $('#btnSpeak').textContent = '🔊 Sunen';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(state.selected.voiceText);
+      u.onend = () => { speaking = false; $('#btnSpeak').textContent = '🔊 Sunen'; };
+      speaking = true;
+      $('#btnSpeak').textContent = '⏹ Stop';
+      window.speechSynthesis.speak(u);
+    });
+
+    loadFeed();
+  </script>
+</body>
+</html>
